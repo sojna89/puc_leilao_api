@@ -7,29 +7,43 @@ O objetivo aqui é ilutsrar o conteúdo apresentado ao longo das três aulas da 
 ---
 ## Como executar 
 
+O projeto utiliza o [uv](https://docs.astral.sh/uv/) para gerenciar a versão do Python, o ambiente virtual e as dependências.
+Caso ainda não tenha o uv instalado, siga as [instruções de instalação](https://docs.astral.sh/uv/getting-started/installation/):
 
-Será necessário ter todas as libs python listadas no `requirements.txt` instaladas.
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 Após clonar o repositório, é necessário ir ao diretório raiz, pelo terminal, para poder executar os comandos descritos abaixo.
 
-> É fortemente indicado o uso de ambientes virtuais do tipo [virtualenv](https://virtualenv.pypa.io/en/latest/installation.html).
-
 ```
-(env)$ pip install -r requirements.txt
+$ uv sync
 ```
 
-Este comando instala as dependências/bibliotecas, descritas no arquivo `requirements.txt`.
+Este comando cria o ambiente virtual (`.venv`) e instala as dependências/bibliotecas descritas no arquivo `pyproject.toml`,
+nas versões fixadas no `uv.lock`. Se a versão do Python exigida (>= 3.13) não estiver disponível, o uv faz o download automaticamente.
 
 Para executar a API  basta executar:
 
 ```
-(env)$ flask run --host 0.0.0.0 --port 5000
+$ uv run flask run --host 0.0.0.0 --port 5000
 ```
 
 Em modo de desenvolvimento é recomendado executar utilizando o parâmetro reload, que reiniciará o servidor
 automaticamente após uma mudança no código fonte. 
 
 ```
-(env)$ flask run --host 0.0.0.0 --port 5000 --reload
+$ uv run flask run --host 0.0.0.0 --port 5000 --reload
 ```
 
 Abra o [http://localhost:5000/#/](http://localhost:5000/#/) no navegador para verificar o status da API em execução.
+
+---
+## Gerenciando dependências
+
+Para adicionar ou remover uma biblioteca, utilize os comandos abaixo. Eles atualizam o `pyproject.toml` e o `uv.lock` automaticamente:
+
+```
+$ uv add <pacote>
+$ uv remove <pacote>
+```
